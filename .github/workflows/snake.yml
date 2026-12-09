@@ -1,0 +1,38 @@
+name: Generate Snake Animation
+
+on:
+  # Esegue il workflow ogni 24 ore a mezzanotte
+  schedule:
+    - cron: "0 0 * * *"
+  
+  # Permette di eseguire il workflow a mano dalla scheda 'Actions'
+  workflow_dispatch:
+  
+  # Esegue il workflow a ogni nuovo commit sul branch main
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    permissions: 
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    
+    steps:
+      - name: Genera i file SVG dello Snake Game
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Pubblica i file generati sul branch output
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
