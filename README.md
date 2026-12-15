@@ -10,7 +10,6 @@
 ### 🚀 Chi sono
 - 🔭 Lavoro su progetti di ingegneria, simulazione e sviluppo software.
 - 🌱 Sto approfondendo **Python, MATLAB/Simulink, C++ e modellazione CAD**.
->!-- - 💬 Chiedimi pure informazioni su automazione, calcolo numerico o progettazione 3D. -->
 
 ---
 
